@@ -66,141 +66,93 @@
             transform: scale(1.05);
         }
 
-        /* הגדרות למסך המפה */
-        #map-screen {
-            display: none;
-            position: relative;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .map-container {
-            position: relative;
-            display: inline-block;
-        }
-
-        /* החץ המהבהב */
-        #map-arrow {
-            position: absolute;
-            top: 22%; 
-            left: 18%;
-            font-size: 3em;
-            color: red;
-            text-shadow: 0 0 10px white;
-            cursor: pointer;
-            animation: blinker 1s linear infinite;
-            text-decoration: none;
-            transition: all 1s ease;
-        }
-
-        @keyframes blinker {
-            50% { opacity: 0; }
-        }
-
-        /* הגדרות לחדרי החידות */
-        .island-screen, #final-screen {
-            display: none;
-        }
-
-        .question-box {
-            background-color: #223254;
-            padding: 15px 20px;
-            margin-bottom: 15px;
-            border-right: 5px solid #fca311;
-            text-align: right;
-            border-radius: 5px;
-            font-size: 1.1em;
-        }
-
-        .question-box h3 {
-            color: #fca311;
-            margin-top: 0;
-        }
-
-        .code-input-container {
-            margin-top: 30px;
-            padding: 20px;
+        .group-input-container {
             background-color: #0f172a;
-            border-radius: 10px;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #fca311;
         }
 
-        .code-input {
+        .group-input {
             padding: 10px;
-            font-size: 2em;
+            font-size: 1.2em;
+            width: 80%;
+            max-width: 300px;
             text-align: center;
-            letter-spacing: 10px;
-            width: 250px;
-            margin: 10px 0;
             border-radius: 5px;
             border: 2px solid #fca311;
             background-color: #1a1a2e;
-            color: #00ff00;
-            font-family: monospace;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .credits {
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #888;
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* הגדרות למסך המפה */
+        #map-screen { display: none; position: relative; max-width: 900px; margin: 0 auto; }
+        .map-container { position: relative; display: inline-block; }
+
+        /* החץ המהבהב */
+        #map-arrow {
+            position: absolute; top: 22%; left: 18%; font-size: 3em; color: red;
+            text-shadow: 0 0 10px white; cursor: pointer; animation: blinker 1s linear infinite;
+            text-decoration: none; transition: all 1s ease;
+        }
+
+        @keyframes blinker { 50% { opacity: 0; } }
+
+        /* הגדרות לחדרי החידות */
+        .island-screen, #final-screen { display: none; }
+
+        .question-box {
+            background-color: #223254; padding: 15px 20px; margin-bottom: 15px;
+            border-right: 5px solid #fca311; text-align: right; border-radius: 5px; font-size: 1.1em;
+        }
+        .question-box h3 { color: #fca311; margin-top: 0; }
+
+        .code-input-container {
+            margin-top: 30px; padding: 20px; background-color: #0f172a; border-radius: 10px;
+        }
+        .code-input {
+            padding: 10px; font-size: 2em; text-align: center; letter-spacing: 10px;
+            width: 250px; margin: 10px 0; border-radius: 5px; border: 2px solid #fca311;
+            background-color: #1a1a2e; color: #00ff00; font-family: monospace;
         }
 
         /* עיצוב הודעות המשוב */
         .feedback-message {
-            display: none;
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 5px;
-            font-size: 1.2em;
-            font-weight: bold;
+            display: none; margin-top: 20px; padding: 15px; border-radius: 5px;
+            font-size: 1.2em; font-weight: bold;
         }
-
-        .msg-error {
-            background-color: rgba(255, 0, 0, 0.1);
-            color: #ff4d4d;
-            border: 1px solid #ff4d4d;
-            animation: shake 0.5s;
-        }
-
-        .msg-success {
-            background-color: rgba(0, 255, 0, 0.1);
-            color: #4dff4d;
-            border: 1px solid #4dff4d;
-            text-shadow: 0 0 5px rgba(77, 255, 77, 0.5);
-        }
+        .msg-error { background-color: rgba(255,0,0,0.1); color: #ff4d4d; border: 1px solid #ff4d4d; animation: shake 0.5s; }
+        .msg-success { background-color: rgba(0,255,0,0.1); color: #4dff4d; border: 1px solid #4dff4d; text-shadow: 0 0 5px rgba(77,255,77,0.5); }
 
         @keyframes shake {
-            0% { transform: translateX(0); }
-            25% { transform: translateX(-5px); }
-            50% { transform: translateX(5px); }
-            75% { transform: translateX(-5px); }
-            100% { transform: translateX(0); }
+            0% { transform: translateX(0); } 25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } 100% { transform: translateX(0); }
         }
 
         /* אפקט הבהוב SOS למגדלור */
         #flash-overlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(255, 250, 150, 0.95);
-            z-index: 10000;
-            pointer-events: none;
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(255, 250, 150, 0.95); z-index: 10000; pointer-events: none;
         }
-
-        .flashing {
-            animation: sos 5s linear forwards;
-        }
+        .flashing { animation: sos 5s linear forwards; }
 
         @keyframes sos {
-          0%   {opacity: 0;}
-          /* S (3 קצרות) */
-          2%   {opacity: 1;} 4%  {opacity: 0;}
-          6%   {opacity: 1;} 8%  {opacity: 0;}
-          10%  {opacity: 1;} 12% {opacity: 0;}
-          /* O (3 ארוכות) */
-          20%  {opacity: 1;} 30% {opacity: 0;}
-          35%  {opacity: 1;} 45% {opacity: 0;}
-          50%  {opacity: 1;} 60% {opacity: 0;}
-          /* S (3 קצרות) */
-          70%  {opacity: 1;} 72% {opacity: 0;}
-          74%  {opacity: 1;} 76% {opacity: 0;}
-          78%  {opacity: 1;} 80% {opacity: 0;}
+          0% {opacity: 0;}
+          2% {opacity: 1;} 4% {opacity: 0;} 6% {opacity: 1;} 8% {opacity: 0;} 10% {opacity: 1;} 12% {opacity: 0;}
+          20% {opacity: 1;} 30% {opacity: 0;} 35% {opacity: 1;} 45% {opacity: 0;} 50% {opacity: 1;} 60% {opacity: 0;}
+          70% {opacity: 1;} 72% {opacity: 0;} 74% {opacity: 1;} 76% {opacity: 0;} 78% {opacity: 1;} 80% {opacity: 0;}
           100% {opacity: 0;}
         }
-
     </style>
 </head>
 <body>
@@ -216,16 +168,21 @@
             <p>קול התרסקות החריש את האוזניים כאשר הספינה שלכם עלתה בחוזקה על שרטון אכזרי. כעת, אתם עומדים רטובים, המומים וחסרי אונים על חופו של אי מסתורי. אין קליטה, אין קשר לעולם החיצון.</p>
             <p>אתם נמצאים בלב <strong>האזור האיזו-טרופי</strong>, במקום שאינו מופיע במפות הרגילות. ברוכים הבאים לארכיפלג <strong>"e השדים"</strong>. האגדה מספרת שזהו מקבץ של שבעה איים מסוכנים, שכל אחד מהם טומן בחובו כוחות פיזיקליים עצומים וחידות שרק מוחות חדים יוכלו לפתור.</p>
             <p>הדרך היחידה להינצל היא לנווט מאי לאי, לצלוח את המבחנים, ולהגיע אל האי המרכזי והאחרון - <strong>מקסוול</strong>. שם ניצב מגדלור, שבאמצעותו תוכלו לאותת לחילוץ.</p>
-            <p>הזמן דוחק. המסע שלכם הביתה מתחיל עכשיו.</p>
         </div>
 
-        <button class="btn" onclick="showMap()">🗺️ פתחו את מפת ההישרדות</button>
+        <div class="group-input-container">
+            <h3>הכניסו את שם הקבוצה שלכם כדי להתחיל במסע:</h3>
+            <input type="text" id="group-name-input" class="group-input" placeholder="למשל: אלברט והגאונים" autocomplete="off">
+            <br>
+            <button class="btn" onclick="startGame()">🗺️ פתחו את מפת ההישרדות</button>
+        </div>
+
+        <div class="credits">נכתב ע"י דודי שני</div>
     </div>
 
     <div id="map-screen" class="container">
         <h1>מפת ארכיפלג e השדים</h1>
         <p id="map-instructions">המסע מתחיל באי קולון (Coulomb Island). לחצו על החץ המהבהב כדי להיכנס!</p>
-        
         <div class="map-container">
             <img src="map.jpg" alt="מפת האיים" onerror="this.src='map.png'">
             <a href="#" id="map-arrow" onclick="enterIsland()" title="היכנסו לאי">🔻</a>
@@ -234,18 +191,9 @@
 
     <div id="coulomb-screen" class="container island-screen">
         <h1>⚡ אי קולון - מבחן הכוח</h1>
-        <div class="story-text">
-            <p>האוויר סביבכם מחושמל. פתרו את השאלות כדי לפתוח את התיבה.</p>
-        </div>
-        <div class="question-box">
-            <h3>שאלה 1</h3><p>נתונים שני מטענים: 2 &mu;C ו- 5 &mu;C. המרחק ביניהם 3 מטרים. מהו הכוח במילי-ניוטון (mN)?</p>
-        </div>
-        <div class="question-box">
-            <h3>שאלה 2</h3><p>שני מטענים, 4 &mu;C ו- 6 &mu;C, דוחים זה את זה ב-5.4 ניוטון. מהו המרחק בסנטימטרים?</p>
-        </div>
-        <div class="question-box">
-            <h3>שאלה 3</h3><p>מטען +8 &mu;C בראשית (x=0), ומטען -2 &mu;C ב- x=30 cm. באיזו נקודה (ב-cm) נציב מטען שלישי כך שהכוח השקול עליו יהיה אפס?</p>
-        </div>
+        <div class="question-box"><h3>שאלה 1</h3><p>נתונים שני מטענים: 2 &mu;C ו- 5 &mu;C. המרחק ביניהם 3 מטרים. מהו הכוח במילי-ניוטון (mN)?</p></div>
+        <div class="question-box"><h3>שאלה 2</h3><p>שני מטענים, 4 &mu;C ו- 6 &mu;C, דוחים זה את זה ב-5.4 ניוטון. מהו המרחק בסנטימטרים?</p></div>
+        <div class="question-box"><h3>שאלה 3</h3><p>מטען +8 &mu;C בראשית (x=0), ומטען -2 &mu;C ב- x=30 cm. באיזו נקודה (ב-cm) נציב מטען שלישי כך שהכוח השקול עליו יהיה אפס?</p></div>
         <div class="code-input-container">
             <input type="text" id="escape-code-1" class="code-input" maxlength="6" placeholder="******" autocomplete="off">
             <br><button id="submit-btn-1" class="btn" onclick="checkCode(1)">🔓 פתח תיבה</button>
@@ -256,15 +204,9 @@
 
     <div id="gauss-screen" class="container island-screen">
         <h1>🌐 אי גאוס - תעלומת השדות</h1>
-        <div class="question-box">
-            <h3>שאלה 1</h3><p>שדה אחיד 70&times;10<sup>3</sup> N/C ימינה מלוח. ב-3m מימין יש מטען +5 &mu;C. מהו השדה השקול באמצע (1.5m)? (ביחידות 10<sup>3</sup> N/C)</p>
-        </div>
-        <div class="question-box">
-            <h3>שאלה 2</h3><p>מטענים 8 &mu;C ו- -4 &mu;C במרחק 6 מטרים זה מזה. מהו הפוטנציאל באמצע המרחק? (ביחידות kV)</p>
-        </div>
-        <div class="question-box">
-            <h3>שאלה 3</h3><p>חלקיק +2 mC משוחרר ממנוחה בשדה E=6000 N/C. נע מרחק של 5 מטרים בכיוון השדה. בכמה ג'אולים קטנה האנרגיה הפוטנציאלית?</p>
-        </div>
+        <div class="question-box"><h3>שאלה 1</h3><p>שדה אחיד 70&times;10<sup>3</sup> N/C ימינה מלוח. ב-3m מימין יש מטען +5 &mu;C. מהו השדה השקול באמצע (1.5m)? (ביחידות 10<sup>3</sup> N/C)</p></div>
+        <div class="question-box"><h3>שאלה 2</h3><p>מטענים 8 &mu;C ו- -4 &mu;C במרחק 6 מטרים זה מזה. מהו הפוטנציאל באמצע המרחק? (ביחידות kV)</p></div>
+        <div class="question-box"><h3>שאלה 3</h3><p>חלקיק +2 mC משוחרר ממנוחה בשדה E=6000 N/C. נע מרחק של 5 מטרים בכיוון השדה. בכמה ג'אולים קטנה האנרגיה הפוטנציאלית?</p></div>
         <div class="code-input-container">
             <input type="text" id="escape-code-2" class="code-input" maxlength="6" placeholder="******" autocomplete="off">
             <br><button id="submit-btn-2" class="btn" onclick="checkCode(2)">🔓 פתח תיבה</button>
@@ -275,15 +217,9 @@
 
     <div id="kirchhoff-screen" class="container island-screen">
         <h1>🔌 אי קירכהוף - זרמים עזים</h1>
-        <div class="question-box">
-            <h3>שאלה 1</h3><p>תיל שהתנגדותו הסגולית &rho; = 1.5&times;10<sup>-8</sup> &Omega;&middot;m. אורך 2000m, שטח 1 mm<sup>2</sup>. מהי ההתנגדות באוהם?</p>
-        </div>
-        <div class="question-box">
-            <h3>שאלה 2</h3><p>מנוע צורך 500W ומרים מסה 20kg במהירות 2 m/s (g=10). מהי הנצילות ב-%?</p>
-        </div>
-        <div class="question-box">
-            <h3>שאלה 3</h3><p>מטען של 1800 קולון עובר בחתך מוליך במשך שתי דקות. מהו הזרם באמפר?</p>
-        </div>
+        <div class="question-box"><h3>שאלה 1</h3><p>תיל שהתנגדותו הסגולית &rho; = 1.5&times;10<sup>-8</sup> &Omega;&middot;m. אורך 2000m, שטח 1 mm<sup>2</sup>. מהי ההתנגדות באוהם?</p></div>
+        <div class="question-box"><h3>שאלה 2</h3><p>מנוע צורך 500W ומרים מסה 20kg במהירות 2 m/s (g=10). מהי הנצילות ב-%?</p></div>
+        <div class="question-box"><h3>שאלה 3</h3><p>מטען של 1800 קולון עובר בחתך מוליך במשך שתי דקות. מהו הזרם באמפר?</p></div>
         <div class="code-input-container">
             <input type="text" id="escape-code-3" class="code-input" maxlength="6" placeholder="******" autocomplete="off">
             <br><button id="submit-btn-3" class="btn" onclick="checkCode(3)">🔓 פתח תיבה</button>
@@ -294,15 +230,9 @@
 
     <div id="ohm-screen" class="container island-screen">
         <h1>🔋 אי אוהם - ההתנגדות האחרונה</h1>
-        <div class="question-box">
-            <h3>שאלה 1</h3><p>סוללה &epsilon; = 12V, r = 1 &Omega; מחוברת לנגד 5 &Omega;. מהו מתח ההדקים ב-V?</p>
-        </div>
-        <div class="question-box">
-            <h3>שאלה 2</h3><p>סוללה &epsilon; = 24V, r = 2 &Omega;. מחוברת למעגל בו שני נגדים במקביל (6 &Omega;, 3 &Omega;) המחוברים בטור לנגד 8 &Omega;. מהו ההספק החיצוני הכולל ב-W?</p>
-        </div>
-        <div class="question-box">
-            <h3>שאלה 3</h3><p>נורה "20V, 40W" מחוברת בטור לנגד R ולמקור מתח אידיאלי של 50V. הנורה מאירה במלוא עוצמתה. מהו R באוהם?</p>
-        </div>
+        <div class="question-box"><h3>שאלה 1</h3><p>סוללה &epsilon; = 12V, r = 1 &Omega; מחוברת לנגד 5 &Omega;. מהו מתח ההדקים ב-V?</p></div>
+        <div class="question-box"><h3>שאלה 2</h3><p>סוללה &epsilon; = 24V, r = 2 &Omega;. מחוברת למעגל בו שני נגדים במקביל (6 &Omega;, 3 &Omega;) המחוברים בטור לנגד 8 &Omega;. מהו ההספק החיצוני הכולל ב-W?</p></div>
+        <div class="question-box"><h3>שאלה 3</h3><p>נורה "20V, 40W" מחוברת בטור לנגד R ולמקור מתח אידיאלי של 50V. הנורה מאירה במלוא עוצמתה. מהו R באוהם?</p></div>
         <div class="code-input-container">
             <input type="text" id="escape-code-4" class="code-input" maxlength="6" placeholder="******" autocomplete="off">
             <br><button id="submit-btn-4" class="btn" onclick="checkCode(4)">🔓 פתח כספת</button>
@@ -313,15 +243,9 @@
 
     <div id="ampere-screen" class="container island-screen">
         <h1>🧲 אי אמפר - משיכה מגנטית</h1>
-        <div class="question-box">
-            <h3>שאלה 1</h3><p>תיל באורך 4m נושא זרם 5A ונמצא במאונך לשדה מגנטי אחיד של 2T. מהו הכוח המגנטי הפועל עליו ב-N?</p>
-        </div>
-        <div class="question-box">
-            <h3>שאלה 2</h3><p>חלקיק בעל מטען 3 &mu;C נע במהירות 4&times;10<sup>4</sup> m/s במאונך לשדה מגנטי של 0.5T. מהו הכוח עליו ב-mN?</p>
-        </div>
-        <div class="question-box">
-            <h3>שאלה 3</h3><p>בתיל ארוך זורם זרם של 15A. מהו השדה המגנטי במרחק 10 ס"מ מהתיל? (ביחידות &mu;T)</p>
-        </div>
+        <div class="question-box"><h3>שאלה 1</h3><p>תיל באורך 4m נושא זרם 5A ונמצא במאונך לשדה מגנטי אחיד של 2T. מהו הכוח המגנטי הפועל עליו ב-N?</p></div>
+        <div class="question-box"><h3>שאלה 2</h3><p>חלקיק בעל מטען 3 &mu;C נע במהירות 4&times;10<sup>4</sup> m/s במאונך לשדה מגנטי של 0.5T. מהו הכוח עליו ב-mN?</p></div>
+        <div class="question-box"><h3>שאלה 3</h3><p>בתיל ארוך זורם זרם של 15A. מהו השדה המגנטי במרחק 10 ס"מ מהתיל? (ביחידות &mu;T)</p></div>
         <div class="code-input-container">
             <input type="text" id="escape-code-5" class="code-input" maxlength="6" placeholder="******" autocomplete="off">
             <br><button id="submit-btn-5" class="btn" onclick="checkCode(5)">🔓 פתח מכל</button>
@@ -332,15 +256,9 @@
 
     <div id="faraday-screen" class="container island-screen">
         <h1>🔄 אי פראדי - כוח ההשראה</h1>
-        <div class="question-box">
-            <h3>שאלה 1</h3><p>סליל מורכב מ-20 כריכות ברדיוס 20 ס"מ. הזרם הוא 1A. מהו השדה במרכז? (ביחידות &pi; &times; 10<sup>-6</sup> T).</p>
-        </div>
-        <div class="question-box">
-            <h3>שאלה 2</h3><p>מוט באורך 2m נע ב- 30 m/s במאונך לשדה 0.5T על פסים חסרי התנגדות הסוגרים מעגל עם נגד 2 &Omega;. מהו הזרם המושרה באמפר?</p>
-        </div>
-        <div class="question-box">
-            <h3>שאלה 3</h3><p>כריכה (N=1) במאונך לשדה אחיד של 4T. שטחה מוגדל מ-0.5 m<sup>2</sup> ל- 2.5 m<sup>2</sup> במשך 0.1 שניות. מהו הכא"מ המושרה בוולטים?</p>
-        </div>
+        <div class="question-box"><h3>שאלה 1</h3><p>סליל מורכב מ-20 כריכות ברדיוס 20 ס"מ. הזרם הוא 1A. מהו השדה במרכז? (ביחידות &pi; &times; 10<sup>-6</sup> T).</p></div>
+        <div class="question-box"><h3>שאלה 2</h3><p>מוט באורך 2m נע ב- 30 m/s במאונך לשדה 0.5T על פסים חסרי התנגדות הסוגרים מעגל עם נגד 2 &Omega;. מהו הזרם המושרה באמפר?</p></div>
+        <div class="question-box"><h3>שאלה 3</h3><p>כריכה (N=1) במאונך לשדה אחיד של 4T. שטחה מוגדל מ-0.5 m<sup>2</sup> ל- 2.5 m<sup>2</sup> במשך 0.1 שניות. מהו הכא"מ המושרה בוולטים?</p></div>
         <div class="code-input-container">
             <input type="text" id="escape-code-6" class="code-input" maxlength="6" placeholder="******" autocomplete="off">
             <br><button id="submit-btn-6" class="btn" onclick="checkCode(6)">🔓 נטרל שדה</button>
@@ -351,38 +269,18 @@
 
     <div id="maxwell-screen" class="container island-screen">
         <h1>🗼 אי מקסוול - המבחן העליון</h1>
-        <div class="story-text">
-            <p>הגעתם לאי האחרון! טיפסתם במדרגות התלולות אל ראש המגדלור שניצב בליבו של האי מקסוול.</p>
-            <p>התקנתם את הנורה בתושבת וחיברתם את הגנרטור, אך לוח הבקרה נעול בנעילת חירום. כדי לשדר את אות ה-SOS ולהפעיל את פולסי האור, עליכם להוכיח שליטה מוחלטת בחוקי הפיזיקה.</p>
-            <p><strong>זהו המאמץ האחרון שלכם! כל תשובה היא מספר בן 2 ספרות.</strong></p>
-        </div>
-
         <div class="question-box">
-            <h3>שאלה 1 (שדה חשמלי וכדור מוליך)</h3>
-            <p>כדור מוליך ברדיוס של R = 10 ס"מ (0.1 מטר) טעון, כך שהפוטנציאל החשמלי על פניו הוא V = 9000 וולט. <br>
-            מהו גודל השדה החשמלי במרחק של r = 30 ס"מ (0.3 מטר) <strong>ממרכז הכדור</strong>? <br>
-            (התשובה ביחידות של <strong>10<sup>3</sup> N/C</strong>, כלומר בקילו-וולט למטר).</p>
+            <h3>שאלה 1</h3><p>כדור מוליך ברדיוס של 10 ס"מ טעון, כך שהפוטנציאל על פניו הוא 9000V. מהו גודל השדה החשמלי במרחק 30 ס"מ ממרכז הכדור? (ביחידות 10<sup>3</sup> N/C).</p>
         </div>
-
         <div class="question-box">
-            <h3>שאלה 2 (מעגל חשמלי מורכב)</h3>
-            <p>למקור מתח בעל כא"מ &epsilon; = 100V והתנגדות פנימית r = 2 &Omega;, מחובר נגד R<sub>2</sub> = 10 &Omega; בטור למערכת מקבילית. <br>
-            המערכת המקבילית מורכבת מנגד לא ידוע R<sub>1</sub> המחובר במקביל לנורה שעליה רשום נתוני יצרן: <strong>"40V, 120W"</strong>. <br>
-            ידוע כי הנורה מאירה <strong>בדיוק בעוצמתה המלאה</strong>. מהי התנגדות הנגד R<sub>1</sub> ביחידות של אוהם (<strong>&Omega;</strong>)?</p>
+            <h3>שאלה 2</h3><p>למקור מתח (&epsilon;=100V, r=2 &Omega;) מחובר נגד R<sub>2</sub>=10 &Omega; בטור למערכת מקבילית (נגד R<sub>1</sub> ונורה "40V, 120W"). הנורה מאירה בעוצמתה המלאה. מהי התנגדות R<sub>1</sub> ב-&Omega;?</p>
         </div>
-
         <div class="question-box">
-            <h3>שאלה 3 (חוק פראדי וחוק לנץ)</h3>
-            <p>כריכה מעגלית מוליכה ששטחה האחיד הוא A = 0.4 m<sup>2</sup> והתנגדותה החשמלית היא R = 8 &Omega;, מונחת כאשר מישורה מאונך לקווי שדה מגנטי אחיד.<br>
-            גודל השדה המגנטי הולך וקטן בקצב אחיד מגודל של 10 טסלה ל-0 טסלה, בפרק זמן של 0.01 שניות בדיוק. <br>
-            מהי עוצמת הזרם המושרה הנוצר בכריכה בפרק זמן זה, ביחידות של אמפר (<strong>A</strong>)?</p>
+            <h3>שאלה 3</h3><p>כריכה (A=0.4m<sup>2</sup>, R=8 &Omega;) במאונך לשדה מגנטי. השדה קטן אחיד מ- 10T ל- 0T במשך 0.01 שניות. מהי עוצמת הזרם המושרה באמפר?</p>
         </div>
-
         <div class="code-input-container">
-            <h3>הזינו את קוד ההפעלה הראשי (6 ספרות):</h3>
             <input type="text" id="escape-code-7" class="code-input" maxlength="6" placeholder="******" autocomplete="off">
-            <br>
-            <button id="submit-btn-7" class="btn" onclick="checkCode(7)">🚨 הפעל מגדלור SOS!</button>
+            <br><button id="submit-btn-7" class="btn" onclick="checkCode(7)">🚨 הפעל מגדלור SOS!</button>
             <div id="feedback-message-7" class="feedback-message"></div>
         </div>
     </div>
@@ -390,40 +288,55 @@
     <div id="final-screen" class="container">
         <h1>🎉 ניצלתם! האות נקלט! 🎉</h1>
         <img src="end.jpg" alt="אוניית החילוץ מגיעה" onerror="this.src='end.png'">
-        
         <div class="story-text" style="text-align: center;">
             <p><strong>"קוד SOS זוהה. ספינת חילוץ בדרך למיקומכם!"</strong></p>
-            <p>אלומות האור החזקות של המגדלור פלחו את השמיים הכהים והאירו את האוקיינוס כולו. לאחר מספר שעות מורטות עצבים, נשמע קול צופר עמוק בוקע מהערפל.</p>
-            <p>אוניית חילוץ גדולה ומאובזרת הגיעה בעקבות האותות שלכם. הצוות ההמום והנרגש עלה לסיפון, מותש אך מנצח. פתרתם את כל התעלומות של "e השדים", התגברתם על שדות חשמליים, התנגדויות וזרמים סוערים, והוכחתם שהכוח האמיתי נמצא בידע שלכם.</p>
-            <p>אתם עושים את דרככם חזרה הביתה לנמל חיפה, בריאים, שלמים – ומוכנים לבגרות בפיזיקה!</p>
-            <br>
+            <p>אלומות האור החזקות של המגדלור פלחו את השמיים הכהים והאירו את האוקיינוס כולו. אוניית חילוץ הגיעה בעקבות האותות שלכם. פתרתם את כל התעלומות של "e השדים" והוכחתם שהכוח האמיתי נמצא בידע שלכם.</p>
+            <p>אתם עושים את דרככם חזרה הביתה, בריאים, שלמים – ומוכנים לבגרות בפיזיקה!</p>
             <h2 style="color: #4CAF50;">כל הכבוד! סיימתם את חדר הבריחה בהצלחה!</h2>
         </div>
+        <div class="credits">נכתב ע"י דודי שני</div>
     </div>
 
 
     <script>
+        // ==== כאן מושתל הקישור לגוגל שיטס שהעברת ====
+        const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbx9yHa5kErPy_CvvLLDNFPGJfJPZmAP05RoNlLPSfxr41My3SNqurLDOS4FaGMDyhFU/exec"; 
+        
+        let currentGroup = "";
         let currentIsland = 1;
+        let attemptsCount = {1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0};
 
         const islandCoordinates = {
-            1: { top: '22%', left: '18%' }, // קולון
-            2: { top: '14%', left: '32%' }, // גאוס
-            3: { top: '35%', left: '55%' }, // קירכהוף 
-            4: { top: '12%', left: '82%' }, // אוהם
-            5: { top: '45%', left: '80%' }, // אמפר 
-            6: { top: '70%', left: '20%' }, // פראדי 
-            7: { top: '75%', left: '50%' }  // מקסוול 
+            1: { top: '22%', left: '18%' }, 2: { top: '14%', left: '32%' },
+            3: { top: '35%', left: '55%' }, 4: { top: '12%', left: '82%' },
+            5: { top: '45%', left: '80%' }, 6: { top: '70%', left: '20%' }, 7: { top: '75%', left: '50%' } 
         };
 
         const islandCodes = {
-            1: '102060', // קולון
-            2: '501260', // גאוס
-            3: '308015', // קירכהוף
-            4: '104015', // אוהם
-            5: '406030', // אמפר
-            6: '201580', // פראדי
-            7: '102050'  // מקסוול (ש.1: 10, ש.2: 20, ש.3: 50)
+            1: 'cl1736', 2: 'cafrga', 3: 'gk2487', 4: 'ohm789', 5: 'ama026', 6: 'fm9167', 7: 'mcjsos' 
         };
+
+        // פונקציה לשליחת נתונים לגוגל שיטס מבלי לעצור את המשחק
+        function sendDataToGoogleSheet(action, attempts) {
+            if (!GOOGLE_SHEET_URL || !currentGroup) return;
+
+            const url = `${GOOGLE_SHEET_URL}?groupName=${encodeURIComponent(currentGroup)}&action=${action}&attempts=${attempts}`;
+            
+            fetch(url, { mode: 'no-cors' })
+                .then(() => console.log('Data sent successfully to Google Sheets'))
+                .catch(error => console.error('Error sending data:', error));
+        }
+
+        function startGame() {
+            const nameInput = document.getElementById('group-name-input').value.trim();
+            if (nameInput === "") {
+                alert("חובה להכניס את שם הקבוצה כדי להתחיל!");
+                return;
+            }
+            currentGroup = nameInput;
+            sendDataToGoogleSheet("start", 0); // דיווח על תחילת המשחק לשיטס
+            showMap();
+        }
 
         function showMap() {
             document.getElementById('intro-screen').style.display = 'none';
@@ -434,6 +347,7 @@
 
         function enterIsland() {
             document.getElementById('map-screen').style.display = 'none';
+            document.getElementById(`coulomb-screen`).style.display = 'none'; // reset
             
             if (currentIsland === 1) document.getElementById('coulomb-screen').style.display = 'block';
             else if (currentIsland === 2) document.getElementById('gauss-screen').style.display = 'block';
@@ -450,33 +364,32 @@
             const submitBtn = document.getElementById(`submit-btn-${islandNum}`);
             const continueBtn = document.getElementById(`continue-btn-${islandNum}`);
             
+            // ספירת ניסיון
+            attemptsCount[islandNum]++;
+
             feedbackDiv.style.animation = 'none';
             feedbackDiv.offsetHeight; 
             
             if (codeInput === islandCodes[islandNum]) {
+                // דיווח על פתרון חדר לגוגל שיטס כולל כמות הניסיונות
+                sendDataToGoogleSheet(islandNum, attemptsCount[islandNum]);
+
                 feedbackDiv.style.display = 'block';
                 feedbackDiv.className = 'msg-success feedback-message';
                 
                 if(islandNum === 1) {
-                    feedbackDiv.innerHTML = "🔓 כל הכבוד! פיצחתם את הקוד ובניתם רפסודה חזקה.";
-                    submitBtn.style.display = 'none'; continueBtn.style.display = 'inline-block';
+                    feedbackDiv.innerHTML = "🔓 כל הכבוד! פיצחתם את הקוד."; submitBtn.style.display = 'none'; continueBtn.style.display = 'inline-block';
                 } else if (islandNum === 2) {
-                    feedbackDiv.innerHTML = "🔓 הצלחה! פתחתם את התיבה ומצאתם זוג משוטים!";
-                    submitBtn.style.display = 'none'; continueBtn.style.display = 'inline-block';
+                    feedbackDiv.innerHTML = "🔓 הצלחה! פתחתם את התיבה."; submitBtn.style.display = 'none'; continueBtn.style.display = 'inline-block';
                 } else if (islandNum === 3) {
-                    feedbackDiv.innerHTML = "🔓 מדהים! מצאתם מפרש בד שיקח אתכם קדימה!";
-                    submitBtn.style.display = 'none'; continueBtn.style.display = 'inline-block';
+                    feedbackDiv.innerHTML = "🔓 מדהים! מצאתם מפרש בד."; submitBtn.style.display = 'none'; continueBtn.style.display = 'inline-block';
                 } else if (islandNum === 4) {
-                    feedbackDiv.innerHTML = "🔓 הכספת נפתחה! חילצתם מנוע סירה חשמלי חזק.";
-                    submitBtn.style.display = 'none'; continueBtn.style.display = 'inline-block';
+                    feedbackDiv.innerHTML = "🔓 הכספת נפתחה! חילצתם מנוע סירה."; submitBtn.style.display = 'none'; continueBtn.style.display = 'inline-block';
                 } else if (islandNum === 5) {
-                    feedbackDiv.innerHTML = "🔓 המכל נפתח! מצאתם את נורת המגדלור החסרה!";
-                    submitBtn.style.display = 'none'; continueBtn.style.display = 'inline-block';
+                    feedbackDiv.innerHTML = "🔓 המכל נפתח! מצאתם את הנורה."; submitBtn.style.display = 'none'; continueBtn.style.display = 'inline-block';
                 } else if (islandNum === 6) {
-                    feedbackDiv.innerHTML = "🔓 הכספת נפתחה! חילצתם את הגנרטור המתודלק החוצה.";
-                    submitBtn.style.display = 'none'; continueBtn.style.display = 'inline-block';
+                    feedbackDiv.innerHTML = "🔓 הכספת נפתחה! חילצתם גנרטור."; submitBtn.style.display = 'none'; continueBtn.style.display = 'inline-block';
                 } else if (islandNum === 7) {
-                    // הפעלת האנימציה של המגדלור
                     feedbackDiv.innerHTML = "הקוד התקבל! מתחיל רצף שידור SOS...";
                     submitBtn.style.display = 'none';
                     document.getElementById(`escape-code-7`).disabled = true;
@@ -485,7 +398,6 @@
                     flashOverlay.style.display = 'block';
                     flashOverlay.classList.add('flashing');
                     
-                    // מעבר למסך הסיום לאחר 5 שניות
                     setTimeout(() => {
                         flashOverlay.style.display = 'none';
                         document.getElementById('maxwell-screen').style.display = 'none';
@@ -501,30 +413,27 @@
                 feedbackDiv.style.display = 'block';
                 feedbackDiv.className = 'msg-error feedback-message';
                 feedbackDiv.style.animation = 'shake 0.5s';
-                feedbackDiv.innerHTML = "❌ הקוד שגוי... המערכת נועלת אתכם החוצה. נסו שוב!";
+                feedbackDiv.innerHTML = `❌ הקוד שגוי... נסו שוב! (ניסיון ${attemptsCount[islandNum]})`;
             }
         }
 
         function proceedToMap(nextIslandNum) {
             currentIsland = nextIslandNum;
-            
             let mapInst = document.getElementById('map-instructions');
-            if(nextIslandNum === 2) mapInst.innerHTML = "הגעתם אל <strong>אי גאוס (Gauss Island)</strong>. לחצו על החץ.";
-            else if (nextIslandNum === 3) mapInst.innerHTML = "הגעתם אל <strong>אי קירכהוף (Kirchhoff Island)</strong>. לחצו על החץ!";
-            else if (nextIslandNum === 4) mapInst.innerHTML = "הגעתם אל <strong>אי אוהם (Ohm Island)</strong>. לחצו על החץ.";
-            else if (nextIslandNum === 5) mapInst.innerHTML = "הגעתם אל <strong>אי אמפר (Ampere Island)</strong>! לחצו על החץ.";
-            else if (nextIslandNum === 6) mapInst.innerHTML = "הפלגתם אל <strong>אי פראדי (Faraday Island)</strong>. לחצו על החץ.";
-            else if (nextIslandNum === 7) mapInst.innerHTML = "הגעתם אל <strong>אי מקסוול (Maxwell Island)</strong>! לחצו על החץ כדי להפעיל את המגדלור!";
+            if(nextIslandNum === 2) mapInst.innerHTML = "הגעתם אל <strong>אי גאוס</strong>. לחצו על החץ.";
+            else if (nextIslandNum === 3) mapInst.innerHTML = "הגעתם אל <strong>אי קירכהוף</strong>. לחצו על החץ!";
+            else if (nextIslandNum === 4) mapInst.innerHTML = "הגעתם אל <strong>אי אוהם</strong>. לחצו על החץ.";
+            else if (nextIslandNum === 5) mapInst.innerHTML = "הגעתם אל <strong>אי אמפר</strong>! לחצו על החץ.";
+            else if (nextIslandNum === 6) mapInst.innerHTML = "הפלגתם אל <strong>אי פראדי</strong>. לחצו על החץ.";
+            else if (nextIslandNum === 7) mapInst.innerHTML = "הגעתם אל <strong>אי מקסוול</strong>! לחצו על החץ להפעלת המגדלור!";
             
             const arrow = document.getElementById('map-arrow');
             if(islandCoordinates[nextIslandNum]) {
                 arrow.style.top = islandCoordinates[nextIslandNum].top;
                 arrow.style.left = islandCoordinates[nextIslandNum].left;
             }
-            
             showMap();
         }
     </script>
-
 </body>
 </html>
